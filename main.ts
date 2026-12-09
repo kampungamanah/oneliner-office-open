@@ -16,6 +16,13 @@ if (joke.length < 1 || joke.length > 280) {
   throw new Error(`joke is ${joke.length} characters, outside 1-280`);
 }
 
+// A one-liner must also stay one line: reject stray surrounding
+// whitespace or an embedded newline before it reaches the grader,
+// so the file holds exactly the joke plus its trailing newline.
+if (joke !== joke.trim() || /[\r\n]/.test(joke)) {
+  throw new Error("joke must be a single trimmed line");
+}
+
 // The grader reads /output/entry.txt. MAKEFUN_OUTPUT_DIR lets a local
 // check redirect that folder without changing the submitted behaviour.
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
